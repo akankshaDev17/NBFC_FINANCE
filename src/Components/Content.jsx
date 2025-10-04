@@ -1,17 +1,25 @@
-import React from "react";
+import React,{useState, useEffect} from "react";
 import contentVideo from "../assets/content video 2.mp4";
 import heroBanner from "../assets/hero banner 2.png";
+
 function Content() {
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+        setLoaded(true);
+    }, []);
   return (
-    <div className="w-full px-6 md:px-16 py-12 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+    <div className={`w-full px-6 lg:px-16 py-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center
+        transition-all duration-1000 ease-in-out
+        ${loaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
       
       {/* Left Side Content */}
       <div className="space-y-4">
-        <h2 className="text-3xl md:text-4xl font-bold">
+        <h2 className="text-3xl lg:text-4xl font-bold">
           <span className="text-[#1d2b64]">NBFC</span>{" "}
           <span className="text-yellow-500">Finance</span>
         </h2>
-        <h3 className="text-lg md:text-xl font-semibold text-gray-800">
+        <h3 className="text-lg lg:text-xl font-semibold text-gray-800">
           Paul Merchants Finance Private Ltd. - Enabling Growth Through NBFC Lending
         </h3>
         <p className="text-gray-600 leading-relaxed text-justify">
@@ -35,7 +43,7 @@ function Content() {
           peer institutions to foster mutual growth, operational synergy, and new market
           opportunities.
         </p>
-        <p className="text-gray-600 leading-relaxed text-justify ">
+        <p className="text-gray-600 leading-relaxed text-justify">
           Through its focused approach, governance standards, and commitment to supporting
           inclusive finance, Paul Merchants Finance Private Ltd. continues to contribute
           to India’s vision of economic empowerment—helping individuals and enterprises
@@ -44,16 +52,14 @@ function Content() {
       </div>
 
       {/* Right Side Video */}
-      <div className=" ">
+      <div>
         <video
           src={contentVideo}
-          
           autoPlay
           muted
           loop
-          className="w-full  h-[45vw]  rounded-lg "
+          className="h-[30vw]  w-full"
         />
-        {/* <img src={heroBanner} alt="" className="h-[30vw]  w-full" /> */}
       </div>
     </div>
   );
