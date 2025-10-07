@@ -1,113 +1,113 @@
-// src/components/Document.jsx
-import React from "react";
-import { HiCheckCircle } from "react-icons/hi2";
-import DocImg from "../assets/Document.png";
+import React, { useEffect, useRef, useState } from "react";
+import { HiArrowLongRight } from "react-icons/hi2";
+import doc1 from "../assets/doc1.png";
+import doc2 from "../assets/doc2.png";
+import doc3 from "../assets/doc3.png";
+import doc4 from "../assets/doc4.png";
+
+const CONNECTOR_COLOR = "#2F2D72";
 
 const items = [
-  "Application Form and KYCs",
-  "Latest Company Deck",
-  "Three-year Portfolio Details and Audited Financial Statements",
-  "Rating Rationale (if rated)",
+  { src: doc1, alt: "Application Form and KYCs", lines: ["Application Form", "and KYCs"] },
+  { src: doc2, alt: "Latest Company Deck", lines: ["Latest Company Deck"] },
+  { src: doc3, alt: "Three-year Portfolio Details and Audited Financial Statements", lines: ["Three-year Portfolio Details", "and Audited Financial Statements"] },
+  { src: doc4, alt: "Rating Rationale (if rated)", lines: ["Rating Rationale", "(if rated)"] },
 ];
 
-const Document = () => {
-  const styles = `
-  @keyframes floatY { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-8px) } }
-  @keyframes bobX { 0%{ transform: translateX(0) } 50%{ transform: translateX(6px) } 100%{ transform: translateX(0) } }
-  @keyframes pulseGlow {
-    0%, 100% { box-shadow: 0 10px 30px -10px rgba(47,45,114,0.25), 0 0 0 0 rgba(247,187,4,0.00) }
-    50% { box-shadow: 0 16px 40px -12px rgba(47,45,114,0.35), 0 0 0 6px rgba(247,187,4,0.10) }
-  }
-  .animate-floatY { animation: floatY 4s ease-in-out infinite }
-  .animate-bobX { animation: bobX 5.2s ease-in-out infinite }
-  .animate-pulseGlow { animation: pulseGlow 3.2s ease-in-out infinite }
+export default function Document() {
+  const sectionRef = useRef(null);
+  const [inView, setInView] = useState(false);
 
-  /* Decorative glow safely clipped inside the rounded card */
-  .ring-glow::before{
-    content:""; position:absolute; inset:2px; border-radius:1rem;
-    background: conic-gradient(at 25% 25%, #2F2D72 0 18%, #F7BB04 18% 34%, transparent 34% 100%);
-    filter: blur(18px); opacity:.10; transition: opacity .4s ease;
-  }
-  .card:hover .ring-glow::before{ opacity:.2 }
-  `;
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+          }
+        });
+      },
+      { root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.2 }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <section className="w-full">
-      <style>{styles}</style>
+    <section
+      ref={sectionRef}
+      className="mx-auto max-w-6xl px-6 sm:px-8 md:px-10 py-8 md:py-12"
+    >
+      {/* Heading animates first */}
+      <h2
+        className={`text-center font-bold tracking-tight text-[22px] sm:text-3xl md:text-[36px] transition-all duration-700 ease-out
+        ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+        style={{ color: "#1b2559" }}
+      >
+        Basic Documents <span className="text-[#F7BB04]">Required</span>
+      </h2>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          {/* Left: Illustration */}
-          <div className="relative">
+      {/* Cards with staggered fade/slide */}
+      <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        {items.map((it, i) => {
+          const delay = 150 + i * 160; // ms
+          const connectorDelay = delay + 140;
+          return (
             <div
-              className="absolute -inset-6 blur-3xl opacity-20 rounded-[32px]"
-              style={{
-                background:
-                  "radial-gradient(600px 220px at 20% 30%, #2F2D72 10%, transparent 60%), radial-gradient(400px 180px at 80% 70%, #F7BB04 10%, transparent 60%)",
-              }}
-            />
-            <div className="relative">
-              <img
-                src={DocImg}
-                alt="Documents"
-                className="w-full max-w-xl mx-auto animate-floatY drop-shadow-md"
-              />
-            </div>
-          </div>
-
-          {/* Right: Content */}
-          <div className="relative">
-            <div className="mb-6">
-              <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight"
-                style={{ color: "#2F2D72" }}
-              >
-                Basic Documents Required
-              </h2>
-              <div
-                className="mt-3 h-1 w-28 rounded-full"
-                style={{ backgroundColor: "#F7BB04" }}
-              />
-            </div>
-
-            {/* Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {items.map((text) => (
-                <div
-                  key={text}
-                  className="card relative rounded-2xl border border-slate-200 bg-white transition-transform duration-300 overflow-hidden"
-                  style={{ boxShadow: "0 10px 30px -10px rgba(47,45,114,0.25)" }}
-                >
-                  <div className="ring-glow absolute inset-0 pointer-events-none" />
-                  {/* Move pulse to inner wrapper to avoid any banding */}
-                  <div className="p-5 hover:-rotate-1 hover:translate-y-0.5">
-                    <div className="animate-pulseGlow rounded-xl">
-                      <div className="flex items-start gap-3">
-                        <span className="animate-bobX">
-                          <HiCheckCircle className="h-6 w-6 mt-0.5" color="#22C55E" />
-                        </span>
-                        <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
-                          {text}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Corner badge (unchanged) */}
-            <span
-              className="hidden lg:inline-block absolute -right-6 -top-6 rotate-6 text-xs text-white/95 px-3 py-1 rounded-md shadow-md"
-              style={{ backgroundColor: "#2F2D72" }}
+              key={i}
+              className={`flex flex-col items-center text-center transition-all duration-700 ease-out
+              ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+              style={{ transitionDelay: `${delay}ms` }}
             >
-              NBFC Docs
-            </span>
-          </div>
-        </div>
+              {/* Image anchor box */}
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-28 lg:h-28">
+                <img
+                  src={it.src}
+                  alt={it.alt}
+                  className="relative z-10 rounded-full w-full h-full object-contain"
+                />
+
+                {/* Connector: starts at image edge, arrow at end, animates slightly after the card */}
+                {i < items.length - 1 && (
+                  <span
+                    className={`hidden lg:block absolute z-20 top-1/2 left-full -translate-y-1/2 w-48 xl:w-60 h-2 pointer-events-none transition-opacity duration-500`}
+                    style={{ opacity: inView ? 1 : 0, transitionDelay: `${connectorDelay}ms` }}
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="absolute left-0 top-1/2 -translate-y-1/2 h-2 w-[calc(100%-22px)]"
+                      style={{
+                        backgroundImage: `repeating-linear-gradient(90deg, ${CONNECTOR_COLOR} 0 10px, transparent 10px 22px)`,
+                      }}
+                    />
+                    <HiArrowLongRight
+                      className="absolute right-0 top-1/2 -translate-y-1/2"
+                      size={22}
+                      color={CONNECTOR_COLOR}
+                    />
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-3 sm:mt-3.5 leading-tight text-sm sm:text-base" style={{ color: "#2F2D72" }}>
+                {it.lines.map((ln, idx) => (
+                  <span
+                    key={idx}
+                    className={`block ${idx === 0 ? "font-semibold" : "font-medium"}`}
+                  >
+                    {ln}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
-};
-
-export default Document;
+}

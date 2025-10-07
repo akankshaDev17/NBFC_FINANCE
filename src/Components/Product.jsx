@@ -1,104 +1,103 @@
 // src/components/Product.jsx
-import React from "react";
-import TermLoanImg from "../assets/Term_Loan.png";
-import StructureImg from "../assets/Structure.png";
+import { useEffect, useRef, useState } from "react";
+import { GiTakeMyMoney } from "react-icons/gi";
+import { IoDocumentTextSharp } from "react-icons/io5";
 
-const products = [
-  {
-    title: "Term Loans",
-    desc:
-      "Facilitating capital infusion to help NBFCs build new loan portfolios and enhance their overall lending capabilities.",
-    img: TermLoanImg,
-    alt: "Term Loans",
-  },
-  {
-    title: "Structured Offerings",
-    desc:
-      "Customized funding solutions, including pool purchases, to boost liquidity and improve financial strength.",
-    img: StructureImg,
-    alt: "Structured Offerings",
-  },
-];
+export default function Product() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
 
-const Product = () => {
-  const styles = `
-  @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-  
-  .animate-floatY { animation: floatY 3.2s ease-in-out infinite }
- 
-  .card-ring::before{
-    content:""; position:absolute; inset:-2px; border-radius:1.1rem;
-    background: conic-gradient(from 140deg at 30% 20%, #2F2D72 0 20%, #F7BB04 20% 34%, transparent 34% 100%);
-    filter: blur(18px); opacity:.12; transition: opacity .4s ease;
-  }
-  .card:hover .card-ring::before{ opacity:.2 }
-  `;
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        });
+      },
+      { threshold: 0.2 } // 20% of section visible triggers animation
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
+    };
+  }, []);
+
   return (
     <section
-      className="w-full"
-      style={{ background: "linear-gradient(to bottom, #ffffff, rgba(241,245,249,0.6))" }}
+      ref={sectionRef}
+      className={`bg-white px-4 py-6 sm:py-8 transition-all duration-700 ${
+        isVisible ? "fadeInUp" : "opacity-0"
+      }`}
     >
-      <style>{styles}</style>
+      <div className="mx-auto max-w-5xl text-center">
+        {/* Section Heading */}
+        <h2
+          className={`mb-6 text-4xl font-bold text-[#2F2D72] sm:text-4xl transition-all duration-700 ${
+            isVisible ? "fadeInUp" : "opacity-0"
+          }`}
+        >
+          Our Products for <span className="text-[#F7BB04]">NBFCs</span> 
+        </h2>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="text-center mb-10 sm:mb-14">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight" style={{ color: "#2F2D72" }}>
-            Our Products for NBFCs
-          </h2>
-          <div className="mt-3 h-1 w-24 mx-auto rounded-full" style={{ backgroundColor: "#F7BB04" }} />
-        </div>
+        {/* Cards Grid */}
+        <div className="grid grid-cols-1 gap-6 mt-4 sm:mt-16 sm:grid-cols-2">
+          {/* Card */}
+          <div className="group rounded-2xl border-4 border-[#F7BB04] bg-[#FFFDEB] p-4 shadow-sm transition-all duration-500 hover:shadow-lg hover:bg-[#FFF7DA] hover:scale-105 sm:p-5">
+            <div className="mx-auto -mt-10 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-[#F7BB04] bg-[#FFF7DA] text-[#2F2D72] transition-transform duration-500 group-hover:scale-110 sm:h-20 sm:w-20">
+              <GiTakeMyMoney className="h-14 w-14" />
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {products.map((p) => (
-            <article
-              key={p.title}
-              className="card relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_-10px_rgba(47,45,114,0.25)] hover:shadow-[0_16px_40px_-12px_rgba(47,45,114,0.35)] transition-shadow duration-300"
-            >
-              <div className="card-ring absolute inset-0 pointer-events-none" />
+           
+              <h3 className="text-base font-bold text-[#2F2D72] sm:text-lg">
+                Term loans
+              </h3>
+              <p className="mt-2 text-sm text-gray-700">
+                Facilitating capital infusion to help NBFCs build new loan portfolios and 
+                enhance their overall lending capabilities.
+              </p>
+            
+          </div>
 
-              {/* Tighter header and badge overlap */}
-              <div className="relative">
-                {/* Reduced header height to minimize empty gap */}
-                <div className="h-16 sm:h-18 w-full bg-slate-50 border-b border-slate-200 rounded-t-2xl" />
-                {/* Pull badge up more so it sits right on the border */}
-                <div className="absolute left-1/2 -bottom-6 -translate-x-1/2">
-                  <div
-                    className="h-18 w-18 sm:h-20 sm:w-20 rounded-full border-4 shadow-[0_6px_18px_rgba(0,0,0,0.12)] flex items-center justify-center animate-floatY"
-                    style={{ borderColor: "#ffffff", backgroundColor: "#ffffff" }}
-                  >
-                    <div
-                      className="h-[78%] w-[78%] rounded-full grid place-items-center"
-                      style={{ backgroundColor: "#F7BB04" }}
-                    >
-                      <img
-                        src={p.img}
-                        alt={p.alt}
-                        className="h-9 w-9 sm:h-10 sm:w-10 object-contain"
-                        style={{ filter: "drop-shadow(0 1px 0 rgba(0,0,0,0.05))" }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
+          {/* Card */}
+          <div className="group rounded-2xl border-4 border-[#F7BB04] bg-[#FFFDEB] p-4 shadow-sm transition-all duration-500 hover:shadow-lg hover:bg-[#FFF7DA] hover:scale-105 sm:p-5">
+            <div className="mx-auto -mt-10 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-[#F7BB04] bg-[#FFF7DA] text-[#2F2D72] transition-transform duration-500 group-hover:scale-110 sm:h-20 sm:w-20">
+              <IoDocumentTextSharp className="h-14 w-14" />
+            </div>
 
-              {/* Content */}
-              <div className="pt-10 pb-6 px-6 sm:px-8">
-                {/* Reduced top padding so content hugs the badge more closely */}
-                <h3 className="text-center text-lg sm:text-xl font-semibold mb-2" style={{ color: "#2F2D72" }}>
-                  {p.title}
-                </h3>
-                <p className="text-center text-slate-700 text-sm sm:text-base leading-relaxed max-w-prose mx-auto">
-                  {p.desc}
-                </p>
-
-                {/* Removed the underline animation block below */}
-              </div>
-            </article>
-          ))}
+           
+              <h3 className="text-base font-bold text-[#2F2D72] sm:text-lg">
+                Structure Offerings
+              </h3>
+              <p className="mt-2 text-sm text-gray-700">
+                Customized funding solutions, including pool purchases, to boost liquidity and improve financial strength.
+              </p>
+            
+          </div>
         </div>
       </div>
+
+      {/* Custom animation styles */}
+      <style jsx>{`
+        @keyframes fadeInUp {
+          0% {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .fadeInUp {
+          animation: fadeInUp 0.9s ease-out forwards;
+        }
+      `}</style>
     </section>
   );
-};
-
-export default Product;
+}
